@@ -118,12 +118,16 @@ private struct PersistedAppState: Codable, Sendable {
 
     var arabicFont: ArabicFontChoice = .geeza
     var russianFont: RussianFontChoice = .system
-    var arabicFontSize: Double = 26
-    var russianFontSize: Double = 16
-    var lineSpacing: Double = 6
+    var arabicFontSize: Double = 32
+    var russianFontSize: Double = 20
+    var lineSpacing: Double = 8
+    var fontDefaultsVersion: Int = 2
     var showHarakat: Bool = true
     var readerPaperTheme: ReaderPaperTheme = .matchApp
     var pdfInvertInDark: Bool = false
+    var pdfPageCurlMode: Bool = true
+    var pdfSepiaTint: Bool = false
+    var pdfLastPageIndex: Int = 0
 
     var completedLessons: [Int: Int] = [:]
     var passedStageExams: [Int] = []
@@ -135,12 +139,101 @@ private struct PersistedAppState: Codable, Sendable {
     var mistakeQuestionIDs: [String] = []
     var lastReadLessonID: Int = 1
     var importedPDFFileName: String? = nil
+
+    init() {}
+
+    init(
+        themeID: AppThemeID,
+        appearanceMode: AppearanceMode,
+        hapticsEnabled: Bool,
+        unlockAllLessons: Bool,
+        arabicFont: ArabicFontChoice,
+        russianFont: RussianFontChoice,
+        arabicFontSize: Double,
+        russianFontSize: Double,
+        lineSpacing: Double,
+        fontDefaultsVersion: Int,
+        showHarakat: Bool,
+        readerPaperTheme: ReaderPaperTheme,
+        pdfInvertInDark: Bool,
+        pdfPageCurlMode: Bool,
+        pdfSepiaTint: Bool,
+        pdfLastPageIndex: Int,
+        completedLessons: [Int: Int],
+        passedStageExams: [Int],
+        finalExamPassed: Bool,
+        xp: Int,
+        streakDays: Int,
+        lastStudyDayKey: String,
+        bookmarkedLessonIDs: [Int],
+        mistakeQuestionIDs: [String],
+        lastReadLessonID: Int,
+        importedPDFFileName: String?
+    ) {
+        self.themeID = themeID
+        self.appearanceMode = appearanceMode
+        self.hapticsEnabled = hapticsEnabled
+        self.unlockAllLessons = unlockAllLessons
+        self.arabicFont = arabicFont
+        self.russianFont = russianFont
+        self.arabicFontSize = arabicFontSize
+        self.russianFontSize = russianFontSize
+        self.lineSpacing = lineSpacing
+        self.fontDefaultsVersion = fontDefaultsVersion
+        self.showHarakat = showHarakat
+        self.readerPaperTheme = readerPaperTheme
+        self.pdfInvertInDark = pdfInvertInDark
+        self.pdfPageCurlMode = pdfPageCurlMode
+        self.pdfSepiaTint = pdfSepiaTint
+        self.pdfLastPageIndex = pdfLastPageIndex
+        self.completedLessons = completedLessons
+        self.passedStageExams = passedStageExams
+        self.finalExamPassed = finalExamPassed
+        self.xp = xp
+        self.streakDays = streakDays
+        self.lastStudyDayKey = lastStudyDayKey
+        self.bookmarkedLessonIDs = bookmarkedLessonIDs
+        self.mistakeQuestionIDs = mistakeQuestionIDs
+        self.lastReadLessonID = lastReadLessonID
+        self.importedPDFFileName = importedPDFFileName
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        themeID = try c.decodeIfPresent(AppThemeID.self, forKey: .themeID) ?? .coverClassic
+        appearanceMode = try c.decodeIfPresent(AppearanceMode.self, forKey: .appearanceMode) ?? .system
+        hapticsEnabled = try c.decodeIfPresent(Bool.self, forKey: .hapticsEnabled) ?? true
+        unlockAllLessons = try c.decodeIfPresent(Bool.self, forKey: .unlockAllLessons) ?? false
+        arabicFont = try c.decodeIfPresent(ArabicFontChoice.self, forKey: .arabicFont) ?? .geeza
+        russianFont = try c.decodeIfPresent(RussianFontChoice.self, forKey: .russianFont) ?? .system
+        arabicFontSize = try c.decodeIfPresent(Double.self, forKey: .arabicFontSize) ?? 32
+        russianFontSize = try c.decodeIfPresent(Double.self, forKey: .russianFontSize) ?? 20
+        lineSpacing = try c.decodeIfPresent(Double.self, forKey: .lineSpacing) ?? 8
+        fontDefaultsVersion = try c.decodeIfPresent(Int.self, forKey: .fontDefaultsVersion) ?? 1
+        showHarakat = try c.decodeIfPresent(Bool.self, forKey: .showHarakat) ?? true
+        readerPaperTheme = try c.decodeIfPresent(ReaderPaperTheme.self, forKey: .readerPaperTheme) ?? .matchApp
+        pdfInvertInDark = try c.decodeIfPresent(Bool.self, forKey: .pdfInvertInDark) ?? false
+        pdfPageCurlMode = try c.decodeIfPresent(Bool.self, forKey: .pdfPageCurlMode) ?? true
+        pdfSepiaTint = try c.decodeIfPresent(Bool.self, forKey: .pdfSepiaTint) ?? false
+        pdfLastPageIndex = try c.decodeIfPresent(Int.self, forKey: .pdfLastPageIndex) ?? 0
+        completedLessons = try c.decodeIfPresent([Int: Int].self, forKey: .completedLessons) ?? [:]
+        passedStageExams = try c.decodeIfPresent([Int].self, forKey: .passedStageExams) ?? []
+        finalExamPassed = try c.decodeIfPresent(Bool.self, forKey: .finalExamPassed) ?? false
+        xp = try c.decodeIfPresent(Int.self, forKey: .xp) ?? 0
+        streakDays = try c.decodeIfPresent(Int.self, forKey: .streakDays) ?? 0
+        lastStudyDayKey = try c.decodeIfPresent(String.self, forKey: .lastStudyDayKey) ?? ""
+        bookmarkedLessonIDs = try c.decodeIfPresent([Int].self, forKey: .bookmarkedLessonIDs) ?? []
+        mistakeQuestionIDs = try c.decodeIfPresent([String].self, forKey: .mistakeQuestionIDs) ?? []
+        lastReadLessonID = try c.decodeIfPresent(Int.self, forKey: .lastReadLessonID) ?? 1
+        importedPDFFileName = try c.decodeIfPresent(String.self, forKey: .importedPDFFileName)
+    }
 }
 
 @MainActor
 @Observable
 final class AppStore {
     @ObservationIgnored private let storageKey = "tasrif_app_persisted_state_v1"
+    @ObservationIgnored private var isLoadingState = false
 
     var themeID: AppThemeID = .coverClassic { didSet { save() } }
     var appearanceMode: AppearanceMode = .system { didSet { save() } }
@@ -149,12 +242,15 @@ final class AppStore {
 
     var arabicFont: ArabicFontChoice = .geeza { didSet { save() } }
     var russianFont: RussianFontChoice = .system { didSet { save() } }
-    var arabicFontSize: Double = 26 { didSet { save() } }
-    var russianFontSize: Double = 16 { didSet { save() } }
-    var lineSpacing: Double = 6 { didSet { save() } }
+    var arabicFontSize: Double = 32 { didSet { save() } }
+    var russianFontSize: Double = 20 { didSet { save() } }
+    var lineSpacing: Double = 8 { didSet { save() } }
     var showHarakat: Bool = true { didSet { save() } }
     var readerPaperTheme: ReaderPaperTheme = .matchApp { didSet { save() } }
     var pdfInvertInDark: Bool = false { didSet { save() } }
+    var pdfPageCurlMode: Bool = true { didSet { save() } }
+    var pdfSepiaTint: Bool = false { didSet { save() } }
+    var pdfLastPageIndex: Int = 0 { didSet { save() } }
 
     var completedLessons: [Int: Int] = [:]
     var passedStageExams: Set<Int> = []
@@ -340,6 +436,7 @@ final class AppStore {
     }
 
     private func save() {
+        guard !isLoadingState else { return }
         let state = PersistedAppState(
             themeID: themeID,
             appearanceMode: appearanceMode,
@@ -350,9 +447,13 @@ final class AppStore {
             arabicFontSize: arabicFontSize,
             russianFontSize: russianFontSize,
             lineSpacing: lineSpacing,
+            fontDefaultsVersion: 2,
             showHarakat: showHarakat,
             readerPaperTheme: readerPaperTheme,
             pdfInvertInDark: pdfInvertInDark,
+            pdfPageCurlMode: pdfPageCurlMode,
+            pdfSepiaTint: pdfSepiaTint,
+            pdfLastPageIndex: pdfLastPageIndex,
             completedLessons: completedLessons,
             passedStageExams: Array(passedStageExams),
             finalExamPassed: finalExamPassed,
@@ -374,18 +475,28 @@ final class AppStore {
               let state = try? JSONDecoder().decode(PersistedAppState.self, from: data) else {
             return
         }
+        isLoadingState = true
         themeID = state.themeID
         appearanceMode = state.appearanceMode
         hapticsEnabled = state.hapticsEnabled
         unlockAllLessons = state.unlockAllLessons
         arabicFont = state.arabicFont
         russianFont = state.russianFont
-        arabicFontSize = state.arabicFontSize
-        russianFontSize = state.russianFontSize
-        lineSpacing = state.lineSpacing
+        if state.fontDefaultsVersion < 2 {
+            arabicFontSize = max(32, state.arabicFontSize * 1.25)
+            russianFontSize = max(20, state.russianFontSize * 1.25)
+            lineSpacing = max(8, state.lineSpacing)
+        } else {
+            arabicFontSize = state.arabicFontSize
+            russianFontSize = state.russianFontSize
+            lineSpacing = state.lineSpacing
+        }
         showHarakat = state.showHarakat
         readerPaperTheme = state.readerPaperTheme
         pdfInvertInDark = state.pdfInvertInDark
+        pdfPageCurlMode = state.pdfPageCurlMode
+        pdfSepiaTint = state.pdfSepiaTint
+        pdfLastPageIndex = state.pdfLastPageIndex
         completedLessons = state.completedLessons
         passedStageExams = Set(state.passedStageExams)
         finalExamPassed = state.finalExamPassed
@@ -396,5 +507,9 @@ final class AppStore {
         mistakeQuestionIDs = Set(state.mistakeQuestionIDs)
         lastReadLessonID = state.lastReadLessonID
         importedPDFFileName = state.importedPDFFileName
+        isLoadingState = false
+        if state.fontDefaultsVersion < 2 {
+            save()
+        }
     }
 }

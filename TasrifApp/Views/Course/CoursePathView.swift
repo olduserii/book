@@ -131,7 +131,7 @@ struct CoursePathView: View {
             )
             .shadow(color: stageColor.opacity(0.25), radius: 10, y: 5)
 
-            // Winding Duolingo Lesson Nodes
+            // Winding Lesson Nodes
             VStack(spacing: 18) {
                 ForEach(Array(stageLessons.enumerated()), id: \.element.id) { idx, lesson in
                     let unlocked = store.isLessonUnlocked(lesson.id)

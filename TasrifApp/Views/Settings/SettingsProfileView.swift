@@ -127,7 +127,7 @@ struct SettingsProfileView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Свободный доступ ко всем 36 урокам")
                                         .font(.subheadline.weight(.semibold))
-                                    Text("Отключает пошаговую блокировку Duolingo")
+                                    Text("Отключает пошаговую проверку")
                                         .font(.caption2)
                                         .foregroundStyle(.secondary)
                                 }

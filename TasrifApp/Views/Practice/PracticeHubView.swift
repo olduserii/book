@@ -58,8 +58,8 @@ struct PracticeHubView: View {
                             ConjugationLabView()
                         } label: {
                             featureRowCard(
-                                title: "Сарф-Лаборатория (14 форм)",
-                                subtitle: "Интерактивные таблицы спряжений نَصَرَ، مَدَّ، صَانَ، بَاعَ، غَزَا، يَرَى с режимом самопроверки",
+                                title: "Сарф-Лаборатория (\(PracticeCatalog.conjugationVerbs.count) таблиц по 14 форм)",
+                                subtitle: "Интерактивные спряжения نَصَرَ، نُصِرَ، يَنْصُرُ، مَدَّ، يَعِدُ، صَانَ، بَاعَ، غَزَا، يَقِي، يَرَى с режимом самопроверки",
                                 icon: "tablecells.badge.ellipsis",
                                 color: palette.tertiary
                             )
@@ -71,7 +71,7 @@ struct PracticeHubView: View {
                         } label: {
                             featureRowCard(
                                 title: "Флеш-карты правил и исключений",
-                                subtitle: "\(PracticeCatalog.flashcards.count) карточек с 3D-переворотом: гортанные, идгам, Сибавейхи, 11 и 6 исключений",
+                                subtitle: "\(PracticeCatalog.flashcards.count) карточек с 3D-переворотом: 7 законов и‘лаля, 23 породы, Сибавейхи, 11 и 6 исключений",
                                 icon: "rectangle.stack.fill",
                                 color: palette.secondary
                             )
@@ -281,12 +281,12 @@ struct ConjugationLabView: View {
                                         .frame(width: 26, height: 26)
                                         .background(palette.accent.opacity(0.85), in: Circle())
 
-                                    VStack(alignment: .leading, spacing: 2) {
+                                    VStack(alignment: .leading, spacing: 3) {
                                         Text(row.person)
-                                            .font(.subheadline.weight(.semibold))
+                                            .font(.system(size: CGFloat(max(16, min(21, store.russianFontSize - 2))), weight: .semibold, design: store.russianFont.design))
                                             .foregroundStyle(.primary)
                                         Text("\(row.note) • основа: \(ArabicTextHelper.display(row.template, showHarakat: store.showHarakat))")
-                                            .font(.caption2)
+                                            .font(.footnote)
                                             .foregroundStyle(.secondary)
                                     }
 
@@ -294,14 +294,14 @@ struct ConjugationLabView: View {
 
                                     if hidden {
                                         Text("Показать")
-                                            .font(.caption.weight(.bold))
+                                            .font(.footnote.weight(.bold))
                                             .foregroundStyle(palette.secondary)
                                             .padding(.horizontal, 12)
                                             .padding(.vertical, 6)
                                             .background(palette.secondary.opacity(0.14), in: Capsule())
                                     } else {
                                         Text(ArabicTextHelper.display(row.arabicForm, showHarakat: store.showHarakat))
-                                            .font(store.arabicFont.font(size: 24, weight: .bold))
+                                            .font(store.arabicFont.font(size: CGFloat(max(26, min(36, store.arabicFontSize - 2))), weight: .bold))
                                             .foregroundStyle(palette.accent)
                                             .environment(\.layoutDirection, .rightToLeft)
                                     }
@@ -373,37 +373,40 @@ struct FlashcardsDeckView: View {
                                     .tracking(1)
                                     .foregroundStyle(.secondary)
                                 Text(ArabicTextHelper.display(card.frontArabic, showHarakat: store.showHarakat))
-                                    .font(store.arabicFont.font(size: 30, weight: .bold))
+                                    .font(store.arabicFont.font(size: CGFloat(max(32, min(42, store.arabicFontSize + 2))), weight: .bold))
                                     .multilineTextAlignment(.center)
+                                    .minimumScaleFactor(0.75)
                                     .environment(\.layoutDirection, .rightToLeft)
                                 Text(card.frontHint)
-                                    .font(.subheadline.weight(.medium))
+                                    .font(.system(size: CGFloat(max(17, min(22, store.russianFontSize - 1))), weight: .medium, design: store.russianFont.design))
                                     .foregroundStyle(palette.accent)
                                     .multilineTextAlignment(.center)
                             }
-                            .padding(28)
+                            .padding(24)
                         } else {
                             VStack(spacing: 16) {
                                 Text("ПРАВИЛО")
-                                    .font(.caption2.weight(.bold))
+                                    .font(.caption.weight(.bold))
                                     .tracking(1)
                                     .foregroundStyle(palette.secondary)
                                 Text(ArabicTextHelper.display(card.backRussian, showHarakat: store.showHarakat))
-                                    .font(.body.weight(.semibold))
+                                    .font(.system(size: CGFloat(max(18, min(23, store.russianFontSize))), weight: .semibold, design: store.russianFont.design))
                                     .multilineTextAlignment(.center)
+                                    .minimumScaleFactor(0.8)
                                 Divider()
                                 Text(ArabicTextHelper.display(card.example, showHarakat: store.showHarakat))
-                                    .font(store.arabicFont.font(size: 20, weight: .bold))
+                                    .font(store.arabicFont.font(size: CGFloat(max(24, min(32, store.arabicFontSize - 4))), weight: .bold))
                                     .foregroundStyle(palette.accent)
                                     .multilineTextAlignment(.center)
+                                    .minimumScaleFactor(0.75)
                                     .environment(\.layoutDirection, .rightToLeft)
                             }
-                            .padding(28)
+                            .padding(24)
                             .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .frame(height: 340)
+                    .frame(minHeight: 360)
                     .background(palette.card(for: scheme), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 28, style: .continuous)
